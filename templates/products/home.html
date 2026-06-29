@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h2>Welcome to My Store</h2>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+    <select name="category">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+
+        <option value="{{ cat.id }}" {% if selected_category == cat.id %}selected{% endif %}>
+            {{ cat.category_name }}
+        </option>
+
+        {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<div class="row mt-4">
+    {% for product in products %}
+    <div class="col-md-3 mb-4">
+        <div class="card h-100">
+
+            
+            {% if product.product_images.first %}
+            <img src="{{ product.product_images.first.image.url }}" class="card-img-top"
+                alt="{{ product.product_name }}">
+            {% else %}
+            <img src="{% static 'images/placeholder.png' %}" class="card-img-top" alt="No image available">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ product.product_name }}</h5>
+                <p class="card-text">${{ product.price }}</p>
+                <a href="{% url 'product_detail' product.id %}" class="btn btn-primary">View Details</a>
+
+                {% for variant in product.product_variants.all %}
+                {% if variant.stock > 0 %}
+                <form method="post" action="{% url 'cart_add' variant.id %}">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="1" min="1">
+                    <button type="submit" class="btn btn-success">Add {{ variant.color }} to Cart</button>
+                </form>
+                {% else %}
+                <p class="text-danger">{{ variant.color }} is Out of Stock</p>
+                {% endif %}
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No products available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

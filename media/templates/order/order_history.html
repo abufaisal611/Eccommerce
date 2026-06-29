@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Orders</h2>
+
+{% if orders %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Total</th>
+      <th>Items</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for order in orders %}
+    <tr>
+      <td>{{ order.id }}</td>
+      <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+      <td>{{ order.status }}</td>
+      <td>${{ order.total_amount }}</td>
+      <td>
+        <ul>
+          {% for item in order.orderitem_set.all %}
+            <li>{{ item.product.name }} × {{ item.quantity }}</li>
+          {% endfor %}
+        </ul>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>You have no past orders.</p>
+{% endif %}
+{% endblock %}

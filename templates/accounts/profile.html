@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h2>My Profile</h2>
+{% if profile.profile_image %}
+  <img src="{{ profile.profile_image.url }}" alt="Profile Picture" width="150" height="150">
+{% else %}
+  <img src="{% static 'images/default-avatar.png' %}" alt="No profile picture" width="150" height="150">
+{% endif %}
+<p><strong>Name:</strong> {{ profile.user.username }}</p>
+<p><strong>First Name:</strong> {{ profile.user.first_name }}</p>
+<p><strong>Last Name:</strong> {{ profile.user.last_name }}</p>
+<p><strong>Email:</strong> {{ profile.user.email }}</p>
+<p><strong>Address:</strong> {{ profile.address }}</p>
+<p><strong>Phone:</strong> {{ profile.phone }}</p>
+
+<a href="{% url 'profile_edit' %}" class="btn btn-primary">Edit Profile</a>
+{% endblock %}
+
+
